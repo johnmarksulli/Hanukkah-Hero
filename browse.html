@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse gift sets — Hanukkah Hero</title>
+<style>
+/* Hanukkah Hero — shared brand tokens & layout */
+
+:root {
+  --navy: #1B4B73;
+  --navy-deep: #123350;
+  --navy-beam-1: #22557E;
+  --navy-beam-2: #245A85;
+  --gold: #D9A441;
+  --gold-deep: #C9962E;
+  --gold-pale: #E9C77A;
+  --cream: #F4F0E6;
+  --cream-line: #E0D9C8;
+  --ink: #1B2A38;
+  --ink-soft: #5B5647;
+  --sky: #B8CBDC;
+  --border-soft: #6E8CA6;
+  --radius: 2px;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Site header / nav */
+.site-nav {
+  background: var(--navy-deep);
+  padding: 16px 0;
+}
+.site-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold-pale);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a.nav-link {
+  color: var(--sky);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+.site-nav a.nav-link:hover { color: #fff; }
+
+/* Hero */
+.hero {
+  position: relative;
+  background: var(--navy);
+  padding: 56px 40px 64px;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-beams {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.5;
+}
+.hero-inner { position: relative; }
+.hero-rule {
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+.hero p.lede {
+  font-size: 15px;
+  color: var(--sky);
+  max-width: 420px;
+  margin: 0 auto 30px;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Page hero — shorter navy/gold banner for non-homepage pages */
+.page-hero {
+  position: relative;
+  background: var(--navy);
+  padding: 34px 40px 40px;
+  text-align: center;
+  overflow: hidden;
+}
+.page-hero .hero-beams { opacity: 0.5; }
+.page-hero .hero-inner { position: relative; }
+.page-hero .hero-rule { width: 36px; margin: 0 auto 16px; }
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+.page-hero p.lede {
+  font-size: 14px;
+  color: var(--sky);
+  max-width: 420px;
+  margin: 10px auto 0;
+}
+
+.btn {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 12px 26px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn-primary:hover { background: var(--gold-deep); }
+.btn-secondary { background: transparent; color: #fff; border-color: var(--border-soft); }
+.btn-secondary:hover { border-color: #fff; }
+
+/* Section labels */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: center;
+  letter-spacing: 1.5px;
+  margin: 0 0 18px;
+}
+
+/* Age grid */
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--cream-line);
+  border: 1px solid var(--cream-line);
+  margin: 0 0 48px;
+}
+.age-card {
+  background: #fff;
+  padding: 26px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--navy);
+  display: block;
+}
+.age-card svg { display: block; margin: 0 auto; }
+.age-card .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 12px 0 0;
+}
+
+/* Value props */
+.value-props {
+  border-top: 1px solid var(--cream-line);
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 56px;
+}
+.value-prop { text-align: center; }
+.value-prop svg { display: block; margin: 0 auto; }
+.value-prop p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 10px 0 0;
+}
+
+/* Cards (gift sets) */
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 24px 0 56px;
+}
+.set-card {
+  background: #fff;
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.set-card .age-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--navy);
+  background: #EAF0F5;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+.set-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.set-card p.desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+.set-card ul.items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+.set-card ul.items li {
+  padding: 6px 0;
+  border-top: 1px solid var(--cream-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.set-card ul.items li:first-child { border-top: none; }
+.set-card ul.items a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+.set-card ul.items a:hover { text-decoration: underline; }
+
+/* Filter pills */
+.filter-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+.filter-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.filter-pill.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* Quiz */
+.quiz-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+.quiz-step { display: none; }
+.quiz-step.active { display: block; }
+.quiz-progress {
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.quiz-step h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-align: center;
+  margin: 0 0 28px;
+}
+.quiz-options {
+  display: grid;
+  gap: 12px;
+}
+.quiz-option {
+  background: #fff;
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+.quiz-option:hover { border-color: var(--navy); }
+.quiz-result { text-align: center; }
+.quiz-result .btn { margin: 6px; }
+
+/* Star of David accent */
+.sod {
+  display: inline-block;
+}
+
+/* Footer */
+footer.site-footer {
+  background: var(--navy-deep);
+  color: var(--sky);
+  padding: 32px 0;
+  text-align: center;
+  font-size: 12px;
+}
+footer.site-footer .disclosure {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #8FA9BE;
+}
+
+/* About */
+.about-copy {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+.about-copy h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0 0 20px;
+}
+.about-copy p { font-size: 15px; color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .age-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value-props { grid-template-columns: 1fr; }
+  .site-nav ul { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="wordmark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5"><path d="M12 2v6M12 8a4 4 0 0 0-4 4v10h8V12a4 4 0 0 0-4-4z"/><path d="M4 22h16"/><path d="M12 8V4M6 12V8M18 12V8"/></svg>
+      Hanukkah Hero
+    </a>
+    <ul>
+      <li><a class="nav-link" href="quiz.html">Take the quiz</a></li>
+      <li><a class="nav-link" href="browse.html">Browse</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <svg class="hero-beams" viewBox="0 0 600 140" preserveAspectRatio="none">
+    <polygon points="0,140 200,0 260,0 0,140" fill="#22557E"></polygon>
+    <polygon points="0,140 300,0 340,0 0,140" fill="#245A85"></polygon>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-rule"></div>
+    <h1>Browse curated gift sets</h1>
+    <p class="lede">Ready-made sets for every age, chosen for quality over quantity.</p>
+  </div>
+</header>
+
+<main class="container" style="padding-top:48px;">
+  <p class="eyebrow">Browse gift sets</p>
+  <div class="filter-row" id="filters">
+    <button class="filter-pill active" data-age="all">All</button>
+    <button class="filter-pill" data-age="infant">Infant</button>
+    <button class="filter-pill" data-age="kid">Kid</button>
+    <button class="filter-pill" data-age="teen">Teen</button>
+    <button class="filter-pill" data-age="adult">Adult</button>
+  </div>
+
+  <div class="set-grid" id="set-grid"></div>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Hanukkah Hero</p>
+  <p class="disclosure">Hanukkah Hero participates in affiliate programs including Amazon Associates. We may earn a commission on qualifying purchases at no extra cost to you.</p>
+</footer>
+
+<script>
+// Hanukkah Hero — gift set data
+// Replace the href "#" placeholders with real Amazon Associates (or other affiliate) links.
+// tag: your Amazon Associates tracking ID, e.g. https://www.amazon.com/dp/ASIN?tag=hanukkahhero-20
+
+const GIFT_SETS = [
+  {
+    id: "tiny-maccabees",
+    age: "infant",
+    ageLabel: "Infant",
+    vibe: "cozy",
+    name: "Tiny Maccabees",
+    desc: "A soft, sensory-friendly first Hanukkah for the littlest ones.",
+    items: [
+      { label: "Plush menorah toy", href: "#" },
+      { label: "Touch-and-feel Hanukkah board book", href: "#" },
+      { label: "Organic cotton footed pajamas", href: "#" }
+    ]
+  },
+  {
+    id: "first-festival",
+    age: "infant",
+    ageLabel: "Infant",
+    vibe: "keepsake",
+    name: "First Festival of Lights",
+    desc: "Keepsake pieces for baby's first eight nights.",
+    items: [
+      { label: "Wooden stacking menorah toy", href: "#" },
+      { label: "Hanukkah lift-the-flap board book", href: "#" },
+      { label: "Plush lovey blanket", href: "#" }
+    ]
+  },
+  {
+    id: "maccabee-magic",
+    age: "kid",
+    ageLabel: "Kid",
+    vibe: "creative",
+    name: "Maccabee Magic",
+    desc: "Hands-on crafting and light-up fun for ages 4-6.",
+    items: [
+      { label: "DIY dreidel craft kit", href: "#" },
+      { label: "Light-up dreidel toy", href: "#" },
+      { label: "Gelt and Hanukkah stamp set", href: "#" }
+    ]
+  },
+  {
+    id: "hanukkah-builders",
+    age: "kid",
+    ageLabel: "Kid",
+    vibe: "hands-on",
+    name: "Hanukkah Builders",
+    desc: "For kids who love building, puzzles, and hands-on fun.",
+    items: [
+      { label: "Menorah-themed building brick kit", href: "#" },
+      { label: "Simple circuit menorah kit", href: "#" },
+      { label: "Glow-in-the-dark dreidel set", href: "#" }
+    ]
+  },
+  {
+    id: "chanukah-champs",
+    age: "teen",
+    ageLabel: "Teen",
+    vibe: "active",
+    name: "Chanukah Champs",
+    desc: "For the sports-obsessed teen on your list.",
+    items: [
+      { label: "Team-branded jersey or gear", href: "#" },
+      { label: "Wireless headphones", href: "#" },
+      { label: "Chocolate gelt and team socks", href: "#" }
+    ]
+  },
+  {
+    id: "festival-of-lights-teen",
+    age: "teen",
+    ageLabel: "Teen",
+    vibe: "cozy",
+    name: "Festival of Lights",
+    desc: "A cozy, self-care-leaning set for older teens.",
+    items: [
+      { label: "Star of David necklace or bracelet", href: "#" },
+      { label: "Skincare set (masks, lip balm)", href: "#" },
+      { label: "Oversized hoodie or hooded blanket", href: "#" }
+    ]
+  },
+  {
+    id: "eight-cozy-nights",
+    age: "adult",
+    ageLabel: "Adult",
+    vibe: "cozy",
+    name: "Eight Cozy Nights",
+    desc: "Warm, thoughtful comforts for any adult on your list.",
+    items: [
+      { label: "Hanukkah-themed cozy socks", href: "#" },
+      { label: "Gourmet hot cocoa mix and mug", href: "#" },
+      { label: "Star of David jewelry", href: "#" }
+    ]
+  },
+  {
+    id: "eight-sweet-nights",
+    age: "adult",
+    ageLabel: "Adult",
+    vibe: "food",
+    name: "Eight Sweet Nights",
+    desc: "For the food lover — a set built around the holiday table.",
+    items: [
+      { label: "Gourmet chocolate gelt", href: "#" },
+      { label: "Latke kit with specialty spatula", href: "#" },
+      { label: "Hanukkah cookie cutter set", href: "#" }
+    ]
+  }
+];
+
+</script>
+<script>
+  const grid = document.getElementById('set-grid');
+  const filters = document.getElementById('filters');
+
+  function render(age) {
+    const sets = age === 'all' ? GIFT_SETS : GIFT_SETS.filter(s => s.age === age);
+    grid.innerHTML = sets.map(s => `
+      <div class="set-card" id="${s.id}">
+        <span class="age-tag">${s.ageLabel}</span>
+        <h3>${s.name}</h3>
+        <p class="desc">${s.desc}</p>
+        <ul class="items">
+          ${s.items.map(i => `<li><span>${i.label}</span><a href="${i.href}" target="_blank" rel="noopener sponsored">Shop &rarr;</a></li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+  }
+
+  filters.addEventListener('click', (e) => {
+    if (!e.target.dataset.age) return;
+    filters.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    render(e.target.dataset.age);
+  });
+
+  // Support deep links like browse.html#kid
+  const hashAge = window.location.hash.replace('#', '');
+  const validAges = ['infant', 'kid', 'teen', 'adult'];
+  if (validAges.includes(hashAge)) {
+    filters.querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.age === hashAge);
+    });
+    render(hashAge);
+  } else {
+    render('all');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift quiz — Hanukkah Hero</title>
+<style>
+/* Hanukkah Hero — shared brand tokens & layout */
+
+:root {
+  --navy: #1B4B73;
+  --navy-deep: #123350;
+  --navy-beam-1: #22557E;
+  --navy-beam-2: #245A85;
+  --gold: #D9A441;
+  --gold-deep: #C9962E;
+  --gold-pale: #E9C77A;
+  --cream: #F4F0E6;
+  --cream-line: #E0D9C8;
+  --ink: #1B2A38;
+  --ink-soft: #5B5647;
+  --sky: #B8CBDC;
+  --border-soft: #6E8CA6;
+  --radius: 2px;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Site header / nav */
+.site-nav {
+  background: var(--navy-deep);
+  padding: 16px 0;
+}
+.site-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold-pale);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a.nav-link {
+  color: var(--sky);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+.site-nav a.nav-link:hover { color: #fff; }
+
+/* Hero */
+.hero {
+  position: relative;
+  background: var(--navy);
+  padding: 56px 40px 64px;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-beams {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.5;
+}
+.hero-inner { position: relative; }
+.hero-rule {
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+.hero p.lede {
+  font-size: 15px;
+  color: var(--sky);
+  max-width: 420px;
+  margin: 0 auto 30px;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Page hero — shorter navy/gold banner for non-homepage pages */
+.page-hero {
+  position: relative;
+  background: var(--navy);
+  padding: 34px 40px 40px;
+  text-align: center;
+  overflow: hidden;
+}
+.page-hero .hero-beams { opacity: 0.5; }
+.page-hero .hero-inner { position: relative; }
+.page-hero .hero-rule { width: 36px; margin: 0 auto 16px; }
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+.page-hero p.lede {
+  font-size: 14px;
+  color: var(--sky);
+  max-width: 420px;
+  margin: 10px auto 0;
+}
+
+.btn {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 12px 26px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn-primary:hover { background: var(--gold-deep); }
+.btn-secondary { background: transparent; color: #fff; border-color: var(--border-soft); }
+.btn-secondary:hover { border-color: #fff; }
+
+/* Section labels */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: center;
+  letter-spacing: 1.5px;
+  margin: 0 0 18px;
+}
+
+/* Age grid */
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--cream-line);
+  border: 1px solid var(--cream-line);
+  margin: 0 0 48px;
+}
+.age-card {
+  background: #fff;
+  padding: 26px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--navy);
+  display: block;
+}
+.age-card svg { display: block; margin: 0 auto; }
+.age-card .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 12px 0 0;
+}
+
+/* Value props */
+.value-props {
+  border-top: 1px solid var(--cream-line);
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 56px;
+}
+.value-prop { text-align: center; }
+.value-prop svg { display: block; margin: 0 auto; }
+.value-prop p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 10px 0 0;
+}
+
+/* Cards (gift sets) */
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 24px 0 56px;
+}
+.set-card {
+  background: #fff;
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.set-card .age-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--navy);
+  background: #EAF0F5;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+.set-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.set-card p.desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+.set-card ul.items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+.set-card ul.items li {
+  padding: 6px 0;
+  border-top: 1px solid var(--cream-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.set-card ul.items li:first-child { border-top: none; }
+.set-card ul.items a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+.set-card ul.items a:hover { text-decoration: underline; }
+
+/* Filter pills */
+.filter-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+.filter-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.filter-pill.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* Quiz */
+.quiz-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+.quiz-step { display: none; }
+.quiz-step.active { display: block; }
+.quiz-progress {
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.quiz-step h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-align: center;
+  margin: 0 0 28px;
+}
+.quiz-options {
+  display: grid;
+  gap: 12px;
+}
+.quiz-option {
+  background: #fff;
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+.quiz-option:hover { border-color: var(--navy); }
+.quiz-result { text-align: center; }
+.quiz-result .btn { margin: 6px; }
+
+/* Star of David accent */
+.sod {
+  display: inline-block;
+}
+
+/* Footer */
+footer.site-footer {
+  background: var(--navy-deep);
+  color: var(--sky);
+  padding: 32px 0;
+  text-align: center;
+  font-size: 12px;
+}
+footer.site-footer .disclosure {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #8FA9BE;
+}
+
+/* About */
+.about-copy {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+.about-copy h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0 0 20px;
+}
+.about-copy p { font-size: 15px; color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .age-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value-props { grid-template-columns: 1fr; }
+  .site-nav ul { display: none; }
+}
+
+</style>
+<style>
+  .qty-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .qty-grid .quiz-option { text-align:center; padding:14px 0; }
+  .result-list { display:grid; gap:14px; margin:20px 0 28px; text-align:left; }
+  .result-item { background:#fff; border:1px solid var(--cream-line); border-radius:var(--radius); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .result-item .name { font-size:14px; font-weight:600; color:var(--ink); }
+  .result-item .btn-row { display:flex; gap:8px; flex-shrink:0; }
+  .result-item .btn-row a, .result-item .btn-row button { font-size:12px; padding:8px 14px; }
+  .result-actions { text-align:center; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="wordmark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5"><path d="M12 2v6M12 8a4 4 0 0 0-4 4v10h8V12a4 4 0 0 0-4-4z"/><path d="M4 22h16"/><path d="M12 8V4M6 12V8M18 12V8"/></svg>
+      Hanukkah Hero
+    </a>
+    <ul>
+      <li><a class="nav-link" href="quiz.html">Take the quiz</a></li>
+      <li><a class="nav-link" href="browse.html">Browse</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <svg class="hero-beams" viewBox="0 0 600 140" preserveAspectRatio="none">
+    <polygon points="0,140 200,0 260,0 0,140" fill="#22557E"></polygon>
+    <polygon points="0,140 300,0 340,0 0,140" fill="#245A85"></polygon>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-rule"></div>
+    <h1>Find their gift in a few clicks</h1>
+    <p class="lede">Answer a few quick questions and we'll suggest a set for each night.</p>
+  </div>
+</header>
+
+<div class="quiz-shell">
+
+  <div class="quiz-step active" data-step="age">
+    <p class="quiz-progress">STEP 1 OF 5</p>
+    <h2>Who are you shopping for?</h2>
+    <div class="quiz-options">
+      <button class="quiz-option" data-value="infant">Infant</button>
+      <button class="quiz-option" data-value="kid">Kid</button>
+      <button class="quiz-option" data-value="teen">Teen</button>
+      <button class="quiz-option" data-value="adult">Adult</button>
+    </div>
+  </div>
+
+  <div class="quiz-step" data-step="gender">
+    <p class="quiz-progress">STEP 2 OF 5</p>
+    <h2>Boy or girl?</h2>
+    <div class="quiz-options">
+      <button class="quiz-option" data-value="boy">Boy</button>
+      <button class="quiz-option" data-value="girl">Girl</button>
+    </div>
+  </div>
+
+  <div class="quiz-step" data-step="quantity">
+    <p class="quiz-progress">STEP 3 OF 5</p>
+    <h2>How many gifts are you looking for?</h2>
+    <div class="quiz-options qty-grid">
+      <button class="quiz-option" data-value="1">1</button>
+      <button class="quiz-option" data-value="2">2</button>
+      <button class="quiz-option" data-value="3">3</button>
+      <button class="quiz-option" data-value="4">4</button>
+      <button class="quiz-option" data-value="5">5</button>
+      <button class="quiz-option" data-value="6">6</button>
+      <button class="quiz-option" data-value="7">7</button>
+      <button class="quiz-option" data-value="8">All 8 nights</button>
+    </div>
+  </div>
+
+  <div class="quiz-step" data-step="interest">
+    <p class="quiz-progress">STEP 4 OF 5</p>
+    <h2 id="interest-heading">What are they into?</h2>
+    <div class="quiz-options" id="interest-options"></div>
+  </div>
+
+  <div class="quiz-step" data-step="practical">
+    <p class="quiz-progress">STEP 5 OF 5</p>
+    <h2 id="practical-heading">One more thing</h2>
+    <div class="quiz-options" id="practical-options"></div>
+  </div>
+
+  <div class="quiz-step" data-step="result">
+    <p class="eyebrow" style="margin-bottom:4px;">Your suggested gifts</p>
+    <div class="result-list" id="result-list"></div>
+    <div class="result-actions">
+      <a class="btn btn-primary" href="quiz.html">Start over</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Hanukkah Hero</p>
+  <p class="disclosure">Hanukkah Hero participates in affiliate programs including Amazon Associates. We may earn a commission on qualifying purchases at no extra cost to you.</p>
+</footer>
+
+<script>
+// Hanukkah Hero — individual item catalog for the quiz's list builder
+// Replace href "#" placeholders with real Amazon Associates (or other affiliate) links.
+//
+// gender: "boy" | "girl" | "neutral"  (neutral items are eligible regardless of Q2 answer)
+// interest: one of the tags surfaced in Q4 for that age group (see QUIZ_CONFIG in quiz.html)
+// practical: one of the tags surfaced in Q5 for that age group
+
+const ITEM_CATALOG = [
+  // ---------- INFANT ----------
+  { id: "inf-1", age: "infant", gender: "neutral", interest: "keepsake", practical: "keepsake", label: "Plush menorah toy", href: "#" },
+  { id: "inf-2", age: "infant", gender: "neutral", interest: "sensory",  practical: "everyday", label: "Touch-and-feel Hanukkah board book", href: "#" },
+  { id: "inf-3", age: "infant", gender: "neutral", interest: "keepsake", practical: "everyday", label: "Organic cotton footed pajamas", href: "#" },
+  { id: "inf-4", age: "infant", gender: "neutral", interest: "sensory",  practical: "keepsake", label: "Wooden stacking menorah toy", href: "#" },
+  { id: "inf-5", age: "infant", gender: "neutral", interest: "keepsake", practical: "everyday", label: "Plush lovey blanket", href: "#" },
+  { id: "inf-6", age: "infant", gender: "neutral", interest: "sensory",  practical: "everyday", label: "Bath toy set", href: "#" },
+  { id: "inf-7", age: "infant", gender: "girl",    interest: "keepsake", practical: "everyday", label: "Hanukkah-print baby outfit", href: "#" },
+  { id: "inf-8", age: "infant", gender: "boy",     interest: "sensory",  practical: "everyday", label: "Baby bear suit", href: "#" },
+
+  // ---------- KID ----------
+  { id: "kid-1", age: "kid", gender: "neutral", interest: "building",   practical: "indoor",  label: "Menorah-themed building brick kit", href: "#" },
+  { id: "kid-2", age: "kid", gender: "neutral", interest: "building",   practical: "indoor",  label: "Magnatiles building set", href: "#" },
+  { id: "kid-3", age: "kid", gender: "neutral", interest: "characters", practical: "indoor",  label: "Light-up dreidel toy", href: "#" },
+  { id: "kid-4", age: "kid", gender: "neutral", interest: "characters", practical: "indoor",  label: "DIY dreidel craft kit", href: "#" },
+  { id: "kid-5", age: "kid", gender: "boy",     interest: "sports",     practical: "outdoor", label: "Soccer ball and mini goal", href: "#" },
+  { id: "kid-6", age: "kid", gender: "boy",     interest: "sports",     practical: "outdoor", label: "Kids scooter", href: "#" },
+  { id: "kid-7", age: "kid", gender: "girl",    interest: "princess",   practical: "indoor",  label: "Princess menorah with light-up candles", href: "#" },
+  { id: "kid-8", age: "kid", gender: "girl",    interest: "princess",   practical: "indoor",  label: "Light-up fairy wand and tiara set", href: "#" },
+
+  // ---------- TEEN ----------
+  { id: "teen-1", age: "teen", gender: "boy",     interest: "sports",   practical: "screenfree", label: "Team-branded jersey or sports gear", href: "#" },
+  { id: "teen-2", age: "teen", gender: "boy",     interest: "sports",   practical: "screenfree", label: "Mini sports ball set", href: "#" },
+  { id: "teen-3", age: "teen", gender: "neutral", interest: "tech",     practical: "screen",     label: "Wireless headphones", href: "#" },
+  { id: "teen-4", age: "teen", gender: "neutral", interest: "tech",     practical: "screen",     label: "Bluetooth speaker", href: "#" },
+  { id: "teen-5", age: "teen", gender: "neutral", interest: "tech",     practical: "screen",     label: "Portable charger", href: "#" },
+  { id: "teen-6", age: "teen", gender: "girl",    interest: "style",    practical: "screenfree", label: "Star of David necklace or bracelet", href: "#" },
+  { id: "teen-7", age: "teen", gender: "girl",    interest: "style",    practical: "screenfree", label: "Trendy phone grip", href: "#" },
+  { id: "teen-8", age: "teen", gender: "neutral", interest: "selfcare", practical: "screenfree", label: "Skincare set (masks, lip balm)", href: "#" },
+  { id: "teen-9", age: "teen", gender: "neutral", interest: "selfcare", practical: "screenfree", label: "Oversized hooded blanket", href: "#" },
+
+  // ---------- ADULT ----------
+  { id: "adu-1", age: "adult", gender: "neutral", interest: "food",     practical: "everyday", label: "Gourmet hot cocoa mix and mug", href: "#" },
+  { id: "adu-2", age: "adult", gender: "neutral", interest: "food",     practical: "everyday", label: "Latke kit with specialty spatula", href: "#" },
+  { id: "adu-3", age: "adult", gender: "neutral", interest: "food",     practical: "luxury",   label: "Gourmet chocolate gelt", href: "#" },
+  { id: "adu-4", age: "adult", gender: "neutral", interest: "selfcare", practical: "luxury",   label: "Cashmere throw blanket", href: "#" },
+  { id: "adu-5", age: "adult", gender: "neutral", interest: "selfcare", practical: "everyday", label: "Bath salts or essential oil diffuser blend", href: "#" },
+  { id: "adu-6", age: "adult", gender: "neutral", interest: "selfcare", practical: "everyday", label: "Cozy Hanukkah-themed socks", href: "#" },
+  { id: "adu-7", age: "adult", gender: "neutral", interest: "decor",    practical: "luxury",   label: "Handcrafted artisan menorah", href: "#" },
+  { id: "adu-8", age: "adult", gender: "neutral", interest: "decor",    practical: "everyday", label: "Hanukkah string lights and window clings", href: "#" }
+];
+
+</script>
+<script>
+  // Per-age-and-gender question config for steps 4 (interest) and 5 (practical).
+  // Values must match the `interest` / `practical` tags used in items-catalog.js.
+  const QUIZ_CONFIG = {
+    infant: {
+      interestHeading: "What are they into?",
+      interestOptions: [
+        { value: "keepsake", label: "Cozy & keepsake" },
+        { value: "sensory", label: "Sensory & interactive" }
+      ],
+      practicalHeading: "One more thing",
+      practicalOptions: [
+        { value: "keepsake", label: "Something to keep forever" },
+        { value: "everyday", label: "Something they'll actually use" }
+      ]
+    },
+    kid: {
+      boy: {
+        interestOptions: [
+          { value: "sports", label: "Sports & active" },
+          { value: "building", label: "Building & STEM" },
+          { value: "characters", label: "Characters & play" }
+        ]
+      },
+      girl: {
+        interestOptions: [
+          { value: "princess", label: "Princess & sparkle" },
+          { value: "building", label: "Building & STEM" },
+          { value: "characters", label: "Characters & play" }
+        ]
+      },
+      interestHeading: "What are they into?",
+      practicalHeading: "Indoor or outdoor?",
+      practicalOptions: [
+        { value: "indoor", label: "Indoor play" },
+        { value: "outdoor", label: "Outdoor play" }
+      ]
+    },
+    teen: {
+      boy: {
+        interestOptions: [
+          { value: "sports", label: "Sports" },
+          { value: "tech", label: "Tech & gadgets" },
+          { value: "selfcare", label: "Cozy & self-care" }
+        ]
+      },
+      girl: {
+        interestOptions: [
+          { value: "style", label: "Style & jewelry" },
+          { value: "tech", label: "Tech & gadgets" },
+          { value: "selfcare", label: "Cozy & self-care" }
+        ]
+      },
+      interestHeading: "What are they into?",
+      practicalHeading: "Screen time or screen-free?",
+      practicalOptions: [
+        { value: "screen", label: "Screens welcome" },
+        { value: "screenfree", label: "Keep it screen-free" }
+      ]
+    },
+    adult: {
+      interestHeading: "What are they into?",
+      interestOptions: [
+        { value: "food", label: "Food & entertaining" },
+        { value: "selfcare", label: "Self-care & relaxation" },
+        { value: "decor", label: "Home & decor" }
+      ],
+      practicalHeading: "Everyday or a little luxe?",
+      practicalOptions: [
+        { value: "everyday", label: "Everyday use" },
+        { value: "luxury", label: "A little luxe" }
+      ]
+    }
+  };
+
+  const steps = ["age", "gender", "quantity", "interest", "practical", "result"];
+  const stepEls = {};
+  steps.forEach(s => stepEls[s] = document.querySelector(`.quiz-step[data-step="${s}"]`));
+
+  const answers = { age: null, gender: null, quantity: null, interest: null, practical: null };
+  let shownIds = [];
+
+  function showStep(name) {
+    steps.forEach(s => stepEls[s].classList.remove('active'));
+    stepEls[name].classList.add('active');
+  }
+
+  function buildOptions(container, options) {
+    container.innerHTML = options.map(o =>
+      `<button class="quiz-option" data-value="${o.value}">${o.label}</button>`
+    ).join('');
+  }
+
+  // Step 1: age
+  stepEls.age.addEventListener('click', (e) => {
+    if (!e.target.dataset.value) return;
+    answers.age = e.target.dataset.value;
+    showStep('gender');
+  });
+
+  // Step 2: gender
+  stepEls.gender.addEventListener('click', (e) => {
+    if (!e.target.dataset.value) return;
+    answers.gender = e.target.dataset.value;
+    showStep('quantity');
+  });
+
+  // Step 3: quantity
+  stepEls.quantity.addEventListener('click', (e) => {
+    if (!e.target.dataset.value) return;
+    answers.quantity = parseInt(e.target.dataset.value, 10);
+
+    const cfg = QUIZ_CONFIG[answers.age];
+    const genderCfg = cfg[answers.gender];
+    const interestOptions = (genderCfg && genderCfg.interestOptions) || cfg.interestOptions;
+    document.getElementById('interest-heading').textContent = cfg.interestHeading;
+    buildOptions(document.getElementById('interest-options'), interestOptions);
+    showStep('interest');
+  });
+
+  // Step 4: interest
+  document.getElementById('interest-options').addEventListener('click', (e) => {
+    if (!e.target.dataset.value) return;
+    answers.interest = e.target.dataset.value;
+
+    const cfg = QUIZ_CONFIG[answers.age];
+    document.getElementById('practical-heading').textContent = cfg.practicalHeading;
+    buildOptions(document.getElementById('practical-options'), cfg.practicalOptions);
+    showStep('practical');
+  });
+
+  // Step 5: practical -> build result
+  document.getElementById('practical-options').addEventListener('click', (e) => {
+    if (!e.target.dataset.value) return;
+    answers.practical = e.target.dataset.value;
+    renderResults();
+    showStep('result');
+  });
+
+  function scoreItem(item) {
+    let score = 0;
+    if (item.gender === answers.gender) score += 2;
+    else if (item.gender === 'neutral') score += 1;
+    if (item.interest === answers.interest) score += 2;
+    if (item.practical === answers.practical) score += 1;
+    return score;
+  }
+
+  function rankedCandidates() {
+    return ITEM_CATALOG
+      .filter(i => i.age === answers.age)
+      .map(i => ({ item: i, score: scoreItem(i) }))
+      .sort((a, b) => b.score - a.score)
+      .map(x => x.item);
+  }
+
+  function pickForSlot(excludeIds) {
+    const pool = rankedCandidates().filter(i => !excludeIds.includes(i.id));
+    return pool[0] || null;
+  }
+
+  function renderResults() {
+    shownIds = [];
+    const list = document.getElementById('result-list');
+    list.innerHTML = '';
+    for (let i = 0; i < answers.quantity; i++) {
+      const item = pickForSlot(shownIds);
+      if (!item) break;
+      shownIds.push(item.id);
+      list.appendChild(renderRow(item, i));
+    }
+  }
+
+  function renderRow(item, slotIndex) {
+    const row = document.createElement('div');
+    row.className = 'result-item';
+    row.dataset.slot = slotIndex;
+    row.innerHTML = `
+      <span class="name">${item.label}</span>
+      <span class="btn-row">
+        <a class="btn btn-primary" href="${item.href}" target="_blank" rel="noopener sponsored">Shop</a>
+        <button class="btn btn-secondary swap-btn">They have this — swap</button>
+      </span>
+    `;
+    row.querySelector('.swap-btn').addEventListener('click', () => {
+      shownIds = shownIds.filter(id => id !== item.id);
+      const next = pickForSlot(shownIds);
+      if (!next) return;
+      shownIds.push(next.id);
+      const replacement = renderRow(next, slotIndex);
+      row.replaceWith(replacement);
+    });
+    return row;
+  }
+</script>
+
+</body>
+</html>
